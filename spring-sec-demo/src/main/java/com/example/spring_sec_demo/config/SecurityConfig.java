@@ -46,8 +46,10 @@ public class SecurityConfig {
 
         //Disable CSRF
         httpSecurity.csrf(customizer -> customizer.disable());
+        //Disable /register authentication
+        httpSecurity.authorizeHttpRequests(request -> request.requestMatchers("/user").permitAll().anyRequest().authenticated());
         //Enable CSRF, by default authenticate
-        httpSecurity.authorizeHttpRequests(request -> request.anyRequest().authenticated());
+//        httpSecurity.authorizeHttpRequests(request -> request.anyRequest().authenticated());
         //Default form login,
 //        httpSecurity.formLogin(Customizer.withDefaults());
         httpSecurity.httpBasic(Customizer.withDefaults());
